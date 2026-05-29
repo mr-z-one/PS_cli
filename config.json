@@ -1,0 +1,84 @@
+{
+    "username":"navid",
+    "password":"1234",
+    "dbName":"snapp",
+    "procedures": {
+        "find_path": {
+            "usage": "search by path name [regex]  ",
+            "Sql_file": "select path from http_requests where path ~*'%s'",
+            "parameter": ["regexPath"]
+        },
+
+        "!find_path": {
+            "usage": "search by path name not match [regex]  ",
+            "Sql_file": "select path from http_requests where path !~*'%s'",
+            "parameter": ["regexPath"]
+        },
+
+        "search_path_response_header": {
+          "usage": "get response with specific header",
+          "Sql_file": "sql/search_path_response_header.sql",
+          "parameter": ["header"]
+        },
+
+        "search_path_request_header": {
+          "usage": "get request with specific header",
+          "Sql_file": "sql/search_path_request_header.sql",
+          "parameter": ["header"]
+        },
+
+        "get_response_body_value": {
+          "usage": "get all value associate with key in all response file",
+          "Sql_file": "select  DISTINCT jsonb_path_query(response_body_json, '$.**.%s')  from http_requests",
+          "parameter": ["key"]
+        },
+
+        "get_request_body_value": {
+          "usage": "get all value associate with key in all request file",
+          "Sql_file": "select  DISTINCT jsonb_path_query(request_body_json, '$.**.%s')  from http_requests",
+          "parameter": ["key"]
+        },
+
+        "get_response_header_keys" : {
+            "usage": "get all key of response header",
+            "Sql_file": "sql/get_response_header_keys.sql",
+            "parameter": []
+        },
+
+        "get_request_header_keys" : {
+          "usage": "get all key of request header",
+          "Sql_file": "sql/get_request_header_keys.sql",
+          "parameter": []
+      },
+
+        "get_request_body_keys" : {
+          "usage": "get all key of request body",
+          "Sql_file": "sql/get_request_body_keys.sql",
+          "parameter": []
+        },
+        "get_response_body_keys" : {
+          "usage": "get all key of response body",
+          "Sql_file": "sql/get_response_body_keys.sql",
+          "parameter": []
+        },
+
+        "get_parameters_keys" : {
+          "usage": "get all key of parameters request",
+          "Sql_file": "sql/get_parameters_keys.sql",
+          "parameter": []
+        },
+
+        "get_parameters_values" : {
+          "usage": "get all key of parameters request",
+          "Sql_file": "select  DISTINCT jsonb_path_query(parameters, '$.**.%s')  from http_requests",
+          "parameter": ["key"]
+        },
+
+        "get_subdomain": {
+
+          "usage": "get all sub domain",
+          "Sql_file": "SELECT distinct host FROM \"http_requests\";",
+          "parameter": []
+        }
+    }
+}
